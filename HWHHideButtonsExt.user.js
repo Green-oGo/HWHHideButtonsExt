@@ -3,7 +3,7 @@
 // @name:en          HWHHideButtonsExt
 // @name:ru          HWHHideButtonsExt
 // @namespace        HWHHideButtonsExt
-// @version          2.38
+// @version          2.39
 // @description      Extension for HeroWarsHelper script
 // @description:en   Extension for HeroWarsHelper script
 // @description:ru   Расширение для скрипта HeroWarsHelper
@@ -1331,8 +1331,8 @@
     }
 
     async function onClickWheelOfWishes() {
-        const wishCoinId = 1097;
-        const sealOfFateCoinId = 1098;
+        const wishCoinId = 1118;
+        const sealOfFateCoinId = 1119;
         await coinsFarm(wishCoinId);
         let inventoryGet = await Caller.send('inventoryGet');
         console.log();
