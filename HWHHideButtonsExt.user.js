@@ -3,7 +3,7 @@
 // @name:en          HWHHideButtonsExt
 // @name:ru          HWHHideButtonsExt
 // @namespace        HWHHideButtonsExt
-// @version          2.39
+// @version          2.40
 // @description      Extension for HeroWarsHelper script
 // @description:en   Extension for HeroWarsHelper script
 // @description:ru   Расширение для скрипта HeroWarsHelper
@@ -1331,13 +1331,22 @@
     }
 
     async function onClickWheelOfWishes() {
-        const wishCoinId = 1118;
-        const sealOfFateCoinId = 1119;
-        await coinsFarm(wishCoinId);
+        const wishCoinId_1 = 1118;
+        const wishCoinId_2 = 1097;
+
+        const sealOfFateCoinId_1 = 1119;
+        const sealOfFateCoinId_2 = 1098;
+
+        await coinsFarm(wishCoinId_1);
+        await coinsFarm(wishCoinId_2);
         let inventoryGet = await Caller.send('inventoryGet');
-        console.log();
-        let wishCoin = inventoryGet.coin?.[wishCoinId] ?? 0;
-        const sealOfFateCoinStart = inventoryGet.coin?.[sealOfFateCoinId] ?? 0;
+
+        let wishCoin = inventoryGet.coin?.[wishCoinId_1] ? inventoryGet.coin[wishCoinId_1] :
+        inventoryGet.coin?.[wishCoinId_2] ? inventoryGet.coin[wishCoinId_2] : 0;
+
+        const sealOfFateCoinStart = inventoryGet.coin?.[sealOfFateCoinId_1] ? inventoryGet.coin[sealOfFateCoinId_1] :
+        inventoryGet.coin?.[sealOfFateCoinId_2] ? inventoryGet.coin[sealOfFateCoinId_2] : 0;
+
         if (wishCoin == 0){
             confShow(I18N('LR_NOT_ENOUGH_COINS'));
             return;
@@ -1355,7 +1364,9 @@
         await new Promise((e) => setTimeout(e, 2000));
         setProgress("", true);
         inventoryGet = await Caller.send('inventoryGet');
-        const sealOfFateCoinFinish = inventoryGet.coin?.[sealOfFateCoinId] ?? 0;
+        const sealOfFateCoinFinish = inventoryGet.coin?.[sealOfFateCoinId_1] ? inventoryGet.coin[sealOfFateCoinId_1] :
+        inventoryGet.coin?.[sealOfFateCoinId_2] ? inventoryGet.coin[sealOfFateCoinId_2] : 0;
+
         await popup.confirm(I18N('LR_WHEEL_OF_WISHES_RESULT_MESSAGE', {wishCoincounter: wishCoinCounter, sealOfFateCounter:(sealOfFateCoinFinish - sealOfFateCoinStart)}));
         if ((sealOfFateCoinFinish - sealOfFateCoinStart) > 0){
             cheats.refreshGame();
